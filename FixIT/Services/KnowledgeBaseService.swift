@@ -17,7 +17,7 @@ struct KnowledgeBaseService {
         let queryTokens = Set(normalizedQuery.split(separator: " ").map(String.init))
 
         return entries
-            .compactMap { entry in
+            .compactMap { entry -> ScoredEntry? in
                 let searchableText = normalized([
                     entry.title,
                     entry.category,
@@ -32,15 +32,20 @@ struct KnowledgeBaseService {
                 }
 
                 let exactMatchBonus = searchableText.contains(normalizedQuery) ? 3 : 0
-                return (entry, score: matchingTokens + exactMatchBonus)
+                return ScoredEntry(entry: entry, score: matchingTokens + exactMatchBonus)
             }
-            .sorted {
-                if $0.score == $1.score {
-                    return $0.entry.title < $1.entry.title
+            .sorted { (left: ScoredEntry, right: ScoredEntry) in
+                if left.score == right.score {
+                    return left.entry.title < right.entry.title
                 }
-                return $0.score > $1.score
+                return left.score > right.score
             }
-            .map(\.entry)
+            .map { $0.entry }
+    }
+
+    private struct ScoredEntry {
+        let entry: TroubleshootingEntry
+        let score: Int
     }
 
     private func normalized(_ value: String) -> String {

@@ -16,7 +16,7 @@ struct DashboardView: View {
             }
             .background(FixITDesign.background)
             .navigationTitle("FixIT")
-            .navigationBarTitleDisplayMode(.large)
+
         }
     }
 }

@@ -27,7 +27,7 @@ struct DiagnosisView: View {
             }
             .background(FixITDesign.background)
             .navigationTitle("Diagnose")
-            .navigationBarTitleDisplayMode(.large)
+
         }
     }
 }
@@ -54,8 +54,6 @@ private struct DiagnosisSearchField: View {
                 .foregroundStyle(FixITDesign.accent)
 
             TextField("Fehlermeldung oder Stichwort", text: $query)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
 
             if !query.isEmpty {
                 Button("Eingabe löschen", systemImage: "xmark.circle.fill") {

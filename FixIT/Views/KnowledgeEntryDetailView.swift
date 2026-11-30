@@ -30,7 +30,7 @@ struct KnowledgeEntryDetailView: View {
         }
         .background(FixITDesign.background)
         .navigationTitle("Details")
-        .navigationBarTitleDisplayMode(.inline)
+
     }
 }
 
